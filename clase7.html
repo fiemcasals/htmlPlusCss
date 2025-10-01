@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clase 7 · Más inputs</title>
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+  <main class="container">
+    
+  <h1>Clase 7: Más tipos de input</h1>
+
+  <section class="box">
+    <h2>Explicación</h2>
+    <ul>
+      <li><code>radio</code> (elección única) y <code>checkbox</code> (múltiple).</li>
+      <li><code>number</code> acepta valores numéricos (con <code>min</code>/<code>max</code>).</li>
+      <li><code>date</code> selector de fecha.</li>
+      <li><code>&lt;select&gt;&lt;option&gt;</code> lista desplegable.</li>
+      <li><code>&lt;textarea&gt;</code> campo de texto multilínea.</li>
+    </ul>
+  </section>
+
+  <section class="box">
+    <h2>Sintaxis usada</h2>
+    <pre>&lt;form action="#" method="GET"&gt;
+
+  &lt;p&gt;Género:&lt;/p&gt;
+  &lt;label&gt;&lt;input type="radio" name="genero" value="M"&gt; Masculino&lt;/label&gt; ->name: los agrupa
+  &lt;label&gt;&lt;input type="radio" name="genero" value="F"&gt; Femenino&lt;/label&gt;
+
+  &lt;label&gt;&lt;input type="checkbox" name="suscribirse"&gt; Suscribirme al boletín&lt;/label&gt;
+
+  &lt;label&gt;Edad:
+    &lt;input type="number" name="edad" min="0" max="120" value="30"&gt;
+  &lt;/label&gt;
+
+  &lt;label&gt;Fecha de nacimiento:
+    &lt;input type="date" name="fecha"&gt;
+  &lt;/label&gt;
+
+  &lt;label&gt;País:
+    &lt;select name="pais"&gt;
+      &lt;option value="AR"&gt;Argentina&lt;/option&gt;
+      &lt;option value="MX"&gt;México&lt;/option&gt;
+      &lt;option value="ES"&gt;España&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+
+  &lt;label&gt;Comentario:
+    &lt;textarea name="comentario" rows="4" cols="30"&gt;&lt;/textarea&gt;
+  &lt;/label&gt;
+
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+
+&lt;/form&gt;</pre>
+  </section>
+
+  <article class="box">
+    <h2>Demostración</h2>
+    <form action="#" method="GET">
+      <p>Género:</p>
+      <label><input type="radio" name="genero" value="M"> Masculino</label>
+      <label><input type="radio" name="genero" value="F"> Femenino</label>
+      <br><br>
+
+      <label><input type="checkbox" name="suscribirse"> Suscribirme al boletín</label>
+      <br><br>
+
+      <label>Edad:
+        <input type="number" name="edad" min="0" max="120" value="30">
+      </label>
+      <br><br>
+
+      <label>Fecha de nacimiento:
+        <input type="date" name="fecha">
+      </label>
+      <br><br>
+
+      <label>País:</label>
+        <select name="pais">
+          <option value="AR">Argentina</option>
+          <option value="MX">México</option>
+          <option value="ES">España</option>
+        </select>
+      
+      <br><br>
+
+      <label>Comentario:
+        <br>
+        <textarea name="comentario" rows="4" cols="30"></textarea>
+      </label>
+      <br><br>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </article>
+  
+  </main>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS · Selectores y unidades</title>
+<style>
+  /* ====== Estilos base (no forman parte de la demo) ====== */
+
+  :root {
+    --bg:#101831;   /* Color de fondo principal */
+    --fg:#e6edf3;   /* Color de texto principal */
+    --card:#7f8aa5; /* Color de las cajas o tarjetas */
+    --muted:#9fb1c1;/* Color de texto atenuado */
+    --accent:#5aa9ff;/* Color de acento (enlaces, detalles) */
+  }
+
+  * {
+    box-sizing: border-box; /* Incluye padding y border en el cálculo del ancho/alto */
+  }
+
+  body {
+    background: var(--bg);   /* Fondo oscuro */
+    color: var(--fg);        /* Texto claro */
+    font-family: system-ui, Segoe UI, Roboto, Ubuntu, Arial, sans-serif; /* Tipografía */
+    margin: 0;               /* Quita márgenes por defecto */
+    padding: 2rem;           /* Espacio alrededor del contenido */
+  }
+
+  .container {
+    max-width: 1100px; /* Ancho máximo centrado */
+    margin: 0 auto;    /* Centra horizontalmente */
+  }
+
+  h1 {
+    font-weight: 700;      /* Texto más grueso (negrita) */
+    letter-spacing: .3px;  /* Espaciado entre letras */
+    margin: 0 0 .5rem;     /* Sin margen arriba, espacio abajo */
+  }
+
+  .box {
+    background: var(--card);                 /* Fondo de la caja */
+    padding: 1rem;                           /* Relleno interior */
+    border-radius: 14px;                     /* Bordes redondeados */
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);   /* Sombra */
+    margin-top: 1rem;                        /* Espacio arriba */
+  }
+
+  .muted {
+    color: var(--muted); /* Texto atenuado */
+  }
+
+  h3 {
+    margin: .2rem 0 .6rem; /* Ajuste de espacio alrededor del subtítulo */
+  }
+
+  pre {
+    overflow: auto;         /* Scroll si el código es largo */
+    padding: 0.75rem;       /* Relleno interior */
+    border-radius: 10px;    /* Bordes redondeados */
+    background: #0a1226;    /* Fondo oscuro para código */
+    margin: 0;              /* Sin márgenes extra */
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* Fuente monoespaciada */
+    font-size: .95rem; /* Tamaño de letra levemente reducido */
+  }
+
+  .demo {
+    margin-top: 1rem;          /* Espacio arriba */
+    border: 1px dashed #2b3553;/* Borde punteado */
+    border-radius: 12px;       /* Bordes redondeados */
+    padding: 1rem;             /* Relleno interior */
+  }
+
+  a {
+    color: var(--accent); /* Enlaces con color de acento */
+  }
+
+  .nav {
+    display: flex;     /* Pone los enlaces en fila (contenedor flex) */
+    gap: .75rem;       /* Espacio entre cada enlace */
+    flex-wrap: wrap;   /* Permite que pasen a la siguiente línea si no entran */
+    margin-top: .5rem; /* Espacio arriba */
+  }
+
+  .nav a {
+    background: #0f1730;      /* Fondo de cada enlace */
+    padding: .4rem .7rem;     /* Relleno interior */
+    border-radius: 10px;      /* Bordes redondeados */
+    text-decoration: none;    /* Quita el subrayado */
+    border: 1px solid #24345b;/* Borde tenue */
+  }
+
+  .nav a:hover {
+    border-color: #3b5790; /* Cambia el color del borde al pasar el mouse */
+  }
+
+  .tag {
+    display: inline-block;        /* Se comporta como un bloque en línea */
+    font-size: .8rem;             /* Tamaño de letra pequeño */
+    background: #0f1730;          /* Fondo */
+    border: 1px solid #24345b;    /* Borde tenue */
+    border-radius: 8px;           /* Bordes redondeados */
+    padding: .15rem .45rem;       /* Relleno interior */
+    margin-bottom: .4rem;         /* Espacio inferior */
+  }
+</style>
+
+</head>
+<body>
+  <main class="container">
+    <h1>CSS · Selectores y unidades</h1>
+    <div class="nav">
+      <a href="indexCss.html">Índice CSS</a>
+    </div>
+
+    <!-- ========================== TEMA 1: Selectores básicos ========================== -->
+    <section class="box">
+      <div class="tag">Tema 1</div>
+      <h2>Selectores básicos: etiqueta, clase e id</h2>
+      <div class="muted">
+        <ul>
+          <li><strong>Etiqueta</strong> (ej. <code>p</code>): aplica a todas las etiquetas de ese tipo.</li>
+          <li><strong>Clase</strong> (<code>.destacado</code>): para agrupar varios elementos con el mismo estilo. Se usa como <code>class="destacado"</code>.</li>
+          <li><strong>Id</strong> (<code>#importante</code>): para un elemento único. Se usa como <code>id="importante"</code>.</li>
+        </ul>
+      </div>
+
+      <h3>Sintaxis CSS usada</h3>
+      <pre><code id="cssT1"></code></pre>
+
+      <h3>HTML que aplica esa CSS</h3>
+      <pre><code id="htmlT1"></code></pre>
+
+      <h3>Demostración</h3>
+      <div class="demo t1" id="demoT1">
+        <p>Este <a href="#">enlace</a> es normal.</p>
+        <p class="destacado">Párrafo con clase <code>.destacado</code>.</p>
+        <p id="importante">Párrafo con id <code>#importante</code>.</p>
+      </div>
+    </section>
+
+    <!-- ========================== TEMA 2: Combinadores ========================== -->
+    <section class="box">
+      <div class="tag">Tema 2</div>
+      <h2>Combinadores: descendiente y hijo directo</h2>
+      <div class="muted">
+        <ul>
+          <li><strong>Descendiente</strong> (<code>article p</code>): cualquier <code>p</code> dentro de <code>article</code>, a cualquier nivel.</li>
+          <li><strong>Hijo directo</strong> (<code>article &gt; p</code>): solo los <code>p</code> que cuelgan directamente de <code>article</code>.</li>
+        </ul>
+      </div>
+
+      <h3>Sintaxis CSS usada</h3>
+      <pre><code id="cssT2"></code></pre>
+
+      <h3>HTML que aplica esa CSS</h3>
+      <pre><code id="htmlT2"></code></pre>
+
+      <h3>Demostración</h3>
+      <div class="demo t2" id="demoT2">
+        <article>
+          <p>Hijo directo de &lt;article&gt; (aplica negrita + cursiva según reglas).</p>
+          <div>
+            <p>Descendiente (solo cursiva, no hijo directo).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================== TEMA 3: Pseudoclases y pseudoelementos ========================== -->
+    <section class="box">
+      <div class="tag">Tema 3</div>
+      <h2>Pseudoclases y pseudoelementos</h2>
+      <div class="muted">
+        <ul>
+          <li><strong>:hover</strong>: estilo cuando el mouse pasa por encima.</li>
+          <li><strong>:focus</strong>: estilo cuando el elemento recibe foco (tabulá o hacé clic).</li>
+          <li><strong>::first-line</strong>: estiliza solo la primera línea de un párrafo.</li>
+        </ul>
+      </div>
+
+      <h3>Sintaxis CSS usada</h3>
+      <pre><code id="cssT3"></code></pre>
+
+      <h3>HTML que aplica esa CSS</h3>
+      <pre><code id="htmlT3"></code></pre>
+
+      <h3>Demostración</h3>
+      <div class="demo t3" id="demoT3">
+        <p>Pasá el mouse por este <a href="#" id="linkDemo">enlace</a> o usá <kbd>Tab</kbd> para enfocarlo.</p>
+        <p>Esta línea tiene <em>first-line</em> con leve tracking. Probá reducir el ancho de la ventana para notar el efecto más claramente.</p>
+      </div>
+    </section>
+
+    <!-- ========================== TEMA 4: Unidades ========================== -->
+    <section class="box">
+      <div class="tag">Tema 4</div>
+      <h2>Unidades: px, rem y %</h2>
+      <div class="muted">
+        <ul>
+          <li><strong>px</strong>: tamaño fijo en píxeles.</li>
+          <li><strong>rem</strong>: relativo al tamaño de fuente raíz (accesible/escalable).</li>
+          <li><strong>%</strong>: porcentaje del tamaño del contenedor, útil para diseños fluidos.</li>
+        </ul>
+      </div>
+
+      <h3>Sintaxis CSS usada</h3>
+      <pre><code id="cssT4"></code></pre>
+
+      <h3>HTML que aplica esa CSS</h3>
+      <pre><code id="htmlT4"></code></pre>
+
+      <h3>Demostración</h3>
+      <div class="demo t4" id="demoT4">
+        <div class="u-px">Ancho fijo en px (200px)</div>
+        <p class="u-rem">Caja con tamaño en rem (1.25rem)</p>
+        <div class="u-percent">Caja al 50% del contenedor</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ========== CSS de cada tema (se muestra y se aplica tal cual) ==========
+    const cssT1 = `
+/* 1) Selectores básicos */
+.t1 p { margin: .35rem 0; }        
+/* etiqueta */
+.t1 .destacado { background:#1b2544; padding:.5rem; border-radius:.6rem; }  
+/* clase */
+.t1 #importante { border:2px solid #5aa9ff; margin: 5rem; padding: 0.2rem; }                /* id */
+`;
+
+    const cssT2 = `
+/* 2) Combinadores */
+.t2 article p { font-style: italic; }   /* descendiente */
+.t2 article > p { font-weight: 700; }   /* hijo directo */
+`;
+
+const cssT3 = `
+/* 3) Pseudoclases y pseudoelementos */
+.t3 a {
+  text-decoration: none;         /* sin subrayado por defecto */
+  transition: all .15s ease;     /* animación suave */
+}
+.t3 a:hover {
+  text-decoration: underline;    /* aparece el subrayado en hover */
+  color: #9cd1ff;                /* cambio de color visible */
+}
+.t3 a:focus {
+  outline: 2px dashed #5aa9ff;
+  outline-offset: 2px;
+}
+.t3 p::first-line {
+  color: yellow;
+  background: darkblue;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+`;
+
+    const cssT4 = `
+/* 4) Unidades */
+.t4 .u-px { width: 400px; background:#0f1730; padding:.5rem; border-radius:.5rem; }
+.t4 .u-rem { font-size: 1.25rem; }
+.t4 .u-percent { width: 50%; background:#0f1730; padding:.5rem; border-radius:.5rem; }
+`;
+
+    // ========== HTML real usado en cada demo (se extrae desde el contenedor) ==========
+    const htmlT1 = document.getElementById("demoT1").innerHTML.trim();
+    /*document.getElementById("demoT1")
+Busca en el documento HTML el elemento que tenga el atributo id="demoT1".
+En tu página, ese es el <div class="demo t1" id="demoT1"> ... </div> donde está la demostración del Tema 1.
+
+.innerHTML
+Toma todo el contenido HTML interno de ese elemento, es decir, las etiquetas y el texto que están dentro del <div>.
+Por ejemplo: <p class="destacado">Párrafo con clase...</p><p id="importante">...</p>
+
+.trim()
+Elimina los espacios en blanco y saltos de línea que haya al principio y al final del texto capturado.
+(No borra los espacios dentro del HTML, solo los que sobran al inicio o al final.)
+
+const htmlT1 = ...
+Guarda ese contenido procesado en la constante htmlT1. Después se usa para mostrar el HTML real en el bloque <pre><code> de la sección “HTML que aplica esa CSS”.*/
+    const htmlT2 = document.getElementById("demoT2").innerHTML.trim();
+    const htmlT3 = document.getElementById("demoT3").innerHTML.trim();
+    const htmlT4 = document.getElementById("demoT4").innerHTML.trim();
+
+    // ========== Mostrar CSS y HTML en <pre><code> y aplicar estilos creando <style> ==========
+    function mount(css, cssTargetId, htmlStr, htmlTargetId){
+      document.getElementById(cssTargetId).textContent = css.trim();
+      document.getElementById(htmlTargetId).textContent = htmlStr.trim();
+      const st = document.createElement('style');//con const evita que el nombre st apunte a otra direccion
+      st.appendChild(document.createTextNode(css));
+      document.head.appendChild(st);
+    }
+
+    mount(cssT1, "cssT1", htmlT1, "htmlT1");
+    mount(cssT2, "cssT2", htmlT2, "htmlT2");
+    mount(cssT3, "cssT3", htmlT3, "htmlT3");
+    mount(cssT4, "cssT4", htmlT4, "htmlT4");
+  </script>
+</body>
+</html>
+

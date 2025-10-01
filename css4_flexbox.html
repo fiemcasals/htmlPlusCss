@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS · Flexbox</title>
+  <style>
+    /* ====== Estilos base (no forman parte de la demo) ====== */
+    :root { --bg:#0b1020; --fg:#e6edf3; --card:#141b2d; --muted:#9fb1c1; --accent:#5aa9ff; }
+    *{box-sizing:border-box}
+    body{background:var(--bg);color:var(--fg);font-family:system-ui,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;margin:0;padding:2rem}
+    .container{max-width:1100px;margin:0 auto}
+    h1{font-weight:700;letter-spacing:.3px;margin:0 0 0.5rem}
+    .box{background:var(--card);padding:1rem;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);margin-top:1rem}
+    .muted{color:var(--muted)}
+    pre{overflow:auto;padding:0.75rem;border-radius:10px;background:#0a1226;margin:0}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:.95rem}
+    .demo{margin-top:1rem;border:1px dashed #2b3553;border-radius:12px;padding:1rem}
+    a{color:var(--accent)}
+    .nav{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.5rem}
+    .nav a{background:#0f1730;padding:.4rem .7rem;border-radius:10px;text-decoration:none;border:1px solid #24345b}
+    .nav a:hover{border-color:#3b5790}
+    </style>
+</head>
+<body>
+  <main class="container">
+    <h1>CSS · Flexbox</h1>
+    <div class="nav">
+      <a href="indexCss.html">Índice CSS</a>
+    </div>
+    <section class="box">
+      <h2>Explicación</h2>
+      <div class="muted">Distribución en fila/columna con <code>display:flex</code>, <code>gap</code>, <code>justify-content</code>, <code>align-items</code>, y propiedades de los ítems (<code>flex</code>, <code>flex-basis</code>).</div>
+    </section>
+    <section class="box">
+      <h2>Sintaxis usada (se aplica exactamente igual en la demo)</h2>
+      <pre><code id="cssTarget"></code></pre>
+    </section>
+    <section class="box">
+      <h2>Demostración</h2>
+      <div class="demo">
+        
+<h3>Flexbox básico</h3>
+<div class="flex">
+  <div class="item">Item</div>
+  <div class="item grow">Item con <code>flex:1</code></div>
+  <div class="item basis">Item con <code>flex-basis:200px</code></div>
+</div>
+<p class="muted">Reducí la ventana &lt; 600px para ver el cambio con media query.</p>
+
+      </div>
+      <p class="muted" style="margin-top:.6rem">Tip: inspeccioná los elementos para ver cómo afectan las reglas.</p>
+    </section>
+  </main>
+  
+    <script>
+      // Inyecta la misma CSS en el bloque <pre><code> y en un <style> activo
+      const cssDemo = '\n/* Contenedor flex */\n.demo .flex{\n  display:flex; //coloca todas las cajas alineadas por defecto horizontalmente\n  gap:.75rem; //espacio uniforme entre los elementos\n  justify-content: space-between; /* equidistantes entre elementos */\n  align-items: center;            /* centra los elementos verticalmente */\n  border:1px solid #24345b;\n  padding:.75rem; border-radius:.8rem;\n}\n.demo .item{ background:#1b2544; padding:.6rem 1rem; border-radius:.6rem; }\n.demo .grow{ flex:1; } //ocupa todo el espacio libre dentro del flex container \n.demo .basis{ flex-basis: 200px; } /* tamaño base */\n\n@media (max-width: 600px){\n  .demo .flex{ flex-direction: column; align-items: stretch; }//se estiran a lo ancho del contenedor\n}\n';
+      const codeEl = document.getElementById('cssTarget');
+      codeEl.textContent = cssDemo;
+      const styleEl = document.createElement('style');
+      styleEl.appendChild(document.createTextNode(cssDemo));
+      document.head.appendChild(styleEl);
+    </script>
+    
+</body>
+</html>

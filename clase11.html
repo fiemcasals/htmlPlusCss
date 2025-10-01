@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DIV vs SECTION vs ARTICLE · Demostración</title>
+  <!-- Usa tu hoja de estilos común -->
+  <link rel="stylesheet" href="static/styles.css">
+  <style>
+    /* Mini resaltado visual para esta demo (no invade tu styles.css) */
+    .demo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .demo-card{border-radius:10px;border:2px dashed #cbd5e1;padding:12px}
+    .div-demo{background:#fff7ed}       /* naranja muy suave */
+    .section-demo{background:#ecfeff}   /* celeste muy suave */
+    .article-demo{background:#f0fdf4}   /* verde muy suave */
+    .label{display:inline-block;font-weight:700;margin-bottom:4px}
+    .legend{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+    .legend span{border-radius:999px;padding:4px 10px;border:1px solid #d0d7de}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>¿Cuándo usar <code>&lt;div&gt;</code>, <code>&lt;section&gt;</code> y <code>&lt;article&gt;</code>?</h1>
+
+    <section class="box">
+      <h2>Resumen teórico</h2>
+      <ul>
+        <li><strong>&lt;div&gt;</strong>: solo <em>agrupa</em> contenido. No aporta significado semántico.</li>
+        <li><strong>&lt;section&gt;</strong>: agrupa contenido <em>relacionado</em> dentro de una página (un bloque temático), pero por sí solo no siempre tiene sentido fuera del contexto.</li>
+        <li><strong>&lt;article&gt;</strong>: contenido <em>autocontenido</em> que puede “viajar solo” y tener valor fuera de la página (ej.: entrada de blog, noticia, tarjeta de producto, comentario).</li>
+      </ul>
+
+      <div class="legend">
+        <span style="background:#fff7ed">Área de <code>&lt;div&gt;</code></span>
+        <span style="background:#ecfeff">Área de <code>&lt;section&gt;</code></span>
+        <span style="background:#f0fdf4">Área de <code>&lt;article&gt;</code></span>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>Sintaxis comparada</h2>
+      <pre>&lt;!-- DIV: contenedor neutro --&gt;
+&lt;div class="bloque-promos"&gt;
+  &lt;h3&gt;Promociones del mes&lt;/h3&gt;
+  &lt;p&gt;2x1 en postres, 20% off en bebidas.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- SECTION: bloque temático dentro de la página --&gt;
+&lt;section aria-labelledby="titulo-recetas"&gt;
+  &lt;h2 id="titulo-recetas"&gt;Recetas destacadas&lt;/h2&gt;
+  &lt;p&gt;Selección curada por la chef.&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;!-- ARTICLE: pieza autocontenida que “viaja sola” --&gt;
+&lt;article&gt;
+  &lt;h2&gt;Tarta de limón clásica&lt;/h2&gt;
+  &lt;p&gt;Tiempo: 45 min · Dificultad: media&lt;/p&gt;
+  &lt;a href="receta-tarta-limon.html"&gt;Leer receta completa&lt;/a&gt;
+&lt;/article&gt;</pre>
+    </section>
+
+    <section class="box">
+      <h2>Demostración en vivo</h2>
+      <div class="demo-grid">
+
+        <!-- DIV -->
+        <div class="demo-card div-demo">
+          <span class="label">&lt;div&gt;</span>
+          <p><strong>Uso:</strong> contenedor neutro para agrupar elementos cuando no hay mejor etiqueta semántica.</p>
+          <div class="bloque-promos">
+            <h3>Promociones del mes</h3>
+            <p>2x1 en postres · 20% off en bebidas</p>
+          </div>
+          <small>Si exporto solo este bloque, fuera de contexto no “dice” qué es; es solo un grupo de elementos.</small>
+        </div>
+
+        <!-- SECTION -->
+        <section class="demo-card section-demo" aria-labelledby="sec-titulo">
+          <span class="label">&lt;section&gt;</span>
+          <h3 id="sec-titulo">Recetas destacadas</h3>
+          <p>Conjunto de recetas resaltadas dentro de la página de cocina.</p>
+          <ul>
+            <li>Pastas caseras</li>
+            <li>Budín de vainilla</li>
+            <li>Empanadas de carne</li>
+          </ul>
+          <small>Como bloque temático, tiene sentido dentro de la página (p. ej. “Sección de recetas”). Fuera de la página puede perder contexto.</small>
+        </section>
+
+        <!-- ARTICLE -->
+        <article class="demo-card article-demo">
+          <span class="label">&lt;article&gt;</span>
+          <h3>Tarta de limón clásica</h3>
+          <p>Tiempo: 45 min · Dificultad: media</p>
+          <p>Una receta paso a paso con masa quebrada y crema de limón.</p>
+          <a href="#" aria-label="Leer receta completa de Tarta de limón">Leer receta completa</a>
+          <small>Si copio-pegás este bloque en otra web (un feed, un email, etc.), sigue teniendo valor y sentido propio.</small>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>¿Cómo elijo cuál usar?</h2>
+      <ul>
+        <li><strong>¿Aporta significado?</strong> Si no, usá <code>&lt;div&gt;</code>.</li>
+        <li><strong>¿Es un bloque temático dentro de la página?</strong> Usá <code>&lt;section&gt;</code> (ponéle encabezado).</li>
+        <li><strong>¿Es una pieza autocontenida publicable individualmente?</strong> Usá <code>&lt;article&gt;</code>.</li>
+      </ul>
+    </section>
+
+  </main>
+</body>
+</html>

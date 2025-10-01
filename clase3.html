@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clase 3 · Enlaces e imágenes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    
+  <h1>Clase 3: Enlaces e imágenes</h1>
+
+  <section class="box">
+    <h2>Explicación</h2>
+    <ul>
+      <li><code>&lt;a href="URL" target="_blank" ->"Indica que el enlace debe abrirse en una nueva pestaña" <br> Sin eso (target="_self", que es el valor por defecto), el enlace reemplaza la página actual.<br><br>rel="noopener"&gt;</code> abre en nueva pestaña de forma segura. ->Evita que la nueva pestaña pueda manipular la página original</li>
+      <li><code>&lt;img src="..." alt="texto alternativo"&gt;</code> el <strong>alt</strong> describe la imagen (accesibilidad).</li>
+      <li>Podés definir <code>width</code> / <code>height</code> para dimensionar.</li>
+    </ul>
+  </section>
+
+  <section class="box">
+    <h2>Sintaxis usada</h2>
+    <pre>&lt;a href="https://www.example.com" target="_blank" rel="noopener"&gt;Ir a Example&lt;/a&gt;
+&lt;img src="https://via.placeholder.com/150" alt="Cuadro gris 150x150" width="150" height="150"&gt;</pre>
+  </section>
+
+<article>
+  <h2>Demostración</h2>
+  <p>Sitio favorito: 
+    <a href="https://www.google.com" target="_blank" rel="noopener">Example.com</a>
+  </p>
+
+  <p>Imagen cargada desde la carpeta <code>static</code>:</p>
+  <img src="static/perro.png" alt="Foto de un perro" width="200">
+
+  <p style="background: red; margin-bottom: 150px; padding-bottom: 50px">Imagen externa:</p>
+  <img style="margin-bottom: 50px" src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSL8Jm_Kxs1NCM47KA7whdwJJPMgmO_xJ6MMi4U_TlzVVsLlQNLHP65cmYFcfaNhcwoTia6ht50CfAP9cAwl3hiMWcPmLPDGlg4nrCeYBFN" alt="Imagen de ejemplo 150x150" width="250" height="150">
+  
+
+</article>
+
+  
+  </main>
+</body>
+</html>

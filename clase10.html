@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clase 10 · Formularios accesibles</title>
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+  <main class="container">
+    
+  <h1>Clase 10: Formularios avanzados y accesibilidad</h1>
+
+  <section class="box">
+    <h2>Explicación</h2>
+   <ul>
+  <li>
+    <strong>Atributo <code>required</code>:</strong> obliga a que el campo sea completado antes de poder enviar el formulario.
+    <br>Ejemplo: si un campo de correo está marcado como <code>required</code> y lo dejás vacío, el navegador muestra un aviso.
+  </li>
+  <li>
+    <strong>Atributo <code>placeholder</code>:</strong> muestra un texto de ayuda dentro del campo mientras está vacío.
+    <br>Ejemplo: en un campo de email puede aparecer “tu@correo.com” como pista.
+  </li>
+  <li>
+    <strong>Atributo <code>pattern</code>:</strong> permite definir una regla (expresión regular) que el texto debe cumplir.
+    <br>Ejemplo: exigir que un teléfono tenga exactamente 10 dígitos.
+  </li>
+  <li>
+    <strong>Asociación con <code>&lt;label for="id"&gt;</code>:</strong> vincula el texto de la etiqueta con el campo correspondiente.
+    <br>Así, al hacer clic en el texto, se activa el campo, y además mejora la accesibilidad porque el lector de pantalla sabe qué descripción corresponde a cada input.
+  </li>
+</ul>
+
+  </section>
+
+  <section class="box">
+  <h2>Sintaxis usada</h2>
+  <pre>&lt;form action="#" method="POST"&gt;
+  &lt;label for="nombre"&gt;Nombre &lt;/span&gt;&lt;/label&gt;
+  &lt;input type="text" id="nombre" name="nombre" required placeholder="Ingresa tu nombre"&gt;
+
+  &lt;label for="email"&gt;Correo electrónico&lt;/label&gt;
+  &lt;input type="email" id="email" name="email";
+  &lt;small id="emailHelp"&gt;Nunca compartiremos tu email.&lt;/small&gt;
+
+  &lt;label for="telefono"&gt;Teléfono&lt;/label&gt;
+  &lt;input type="tel" id="telefono" name="telefono" pattern="[0-9]{10}" placeholder="llegamos"&gt;
+
+  &lt;div>
+    &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</pre>
+</section>
+
+
+  <article>
+    <h2>Demostración</h2>
+    <form action="#" method="POST">
+      <label for="nombre">Nombre <span aria-hidden="true">*</span></label>
+      <input type="text" id="nombre" name="nombre" required placeholder="Ingresa tu nombre">
+
+      <label for="email">Correo electrónico</label>
+      <!--<input type="email" id="email" name="email" aria-describedby="emailHelp">-->
+      <input type="email"
+       pattern="[A-Za-z0-9._%+-]+@fie\.undef\.edu\.ar"
+       title="Usá tu correo @fie.undef.edu.ar">
+      <small id="emailHelp">Nunca compartiremos tu email.</small>
+
+      <label for="telefono">Teléfono</label>
+      <input type="tel" id="telefono" name="telefono" pattern="[0-9]{10}" placeholder="1234567890">
+
+      <div style="margin-top:12px">
+        <button type="submit">Enviar</button>
+      </div>
+    </form>
+  </article>
+  
+  </main>
+</body>
+</html>

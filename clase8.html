@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clase 8 · Semántica y multimedia</title>
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+  <main class="container">
+    
+  <h1>Clase 8: Etiquetas semánticas y multimedia</h1>
+
+  <section class="box">
+    <h2>Explicación</h2>
+    <ul>
+      <li>Estructurá tu documento con <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>.</li>
+      <li><code>&lt;video&gt;</code> y <code>&lt;audio&gt;</code> incorporan medios con <code>controls</code>.</li>
+    </ul>
+  </section>
+
+<section class="box">
+  <h2>Sintaxis usada</h2>
+  <pre>&lt;header&gt;
+  &lt;h2&gt;Encabezado&lt;/h2&gt;
+  &lt;nav&gt;
+    &lt;a href="#contenido"&gt;Contenido&lt;/a&gt;
+    &lt;a href="#medio"&gt;Multimedia&lt;/a&gt;
+    &lt;a href="#contacto"&gt;Contacto&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section id="contenido"&gt;
+    &lt;article&gt;
+      &lt;h3&gt;Artículo de ejemplo&lt;/h3&gt;
+      &lt;p&gt;Este es un artículo dentro de una sección.&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/section&gt;
+
+  &lt;section id="medio"&gt;
+    &lt;h3&gt;Multimedia&lt;/h3&gt;
+    &lt;video controls width="320"&gt;
+      &lt;source src="video_ejemplo.mp4" type="video/mp4"&gt;
+      Tu navegador no soporta video.
+    &lt;/video&gt;
+    &lt;audio controls&gt;
+      &lt;source src="audio_ejemplo.mp3" type="audio/mpeg"&gt;
+      Tu navegador no soporta audio.
+    &lt;/audio&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer id="contacto"&gt;
+  &lt;p&gt;Pie de página © 2025&lt;/p&gt;
+&lt;/footer&gt;</pre>
+</section>
+
+
+  <header>
+    <h2>Encabezado</h2>
+    <nav>
+      <a href="#contenido">Contenido</a>
+      <a href="#medio">Multimedia</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="contenido">
+      <article>
+        <h3>Artículo de ejemplo</h3>
+        <p>Este es un artículo dentro de una sección.</p>
+      </article>
+    </section>
+
+    <section id="medio">
+      <h3>Multimedia</h3>
+      <video controls width="320">
+        <source src="static/video.mp4" type="video/mp4">
+        Tu navegador no soporta video.
+      </video>
+      <audio controls>
+        <source src="audio_ejemplo.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+      </audio>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <p>Pie de página © 2025</p>
+  </footer>
+  
+  </main>
+</body>
+</html>

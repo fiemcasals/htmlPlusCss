@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clase 5 · Tablas</title>
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+  <main class="container">
+    
+  <h1>Clase 5: Tablas</h1>
+
+  <section class="box">
+    <h2>Explicación</h2>
+    <ul>
+      <li><code>&lt;table&gt;</code> estructura general con filas <code>&lt;tr&gt;</code>.</li>
+      <li><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code> separan encabezado, cuerpo y pie.</li>
+      <li><code>&lt;th&gt;</code> encabezado de columna, <code>&lt;td&gt;</code> celda de datos.</li>
+      <li><code>colspan</code> / <code>rowspan</code> combinan columnas/filas.</li>
+    </ul>
+  </section>
+
+  <section class="box">
+    <h2>Sintaxis usada</h2>
+    <pre>&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Col 1&lt;/th&gt;&lt;th&gt;Col 2&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;A1&lt;/td&gt;&lt;td&gt;A2&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+  &lt;tfoot&gt;&lt;tr&gt;&lt;td colspan="2"&gt;Totales&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
+&lt;/table&gt;</pre>
+  </section>
+
+  <article>
+    <h2>Demostración</h2>
+    <table>
+      <thead>
+        <tr><th>Nombre</th><th>Edad</th><th>Ciudad</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ana</td><td>25</td><td>Buenos Aires</td></tr>
+        <tr><td>Juan</td><td>30</td><td>Córdoba</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="3">Total filas: 3</td></tr>
+      </tfoot>
+    </table>
+  </article>
+  
+  </main>
+</body>
+</html>

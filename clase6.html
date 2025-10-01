@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clase 6 · Formularios básicos</title>
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+  <main class="container">
+    
+  <h1>Clase 6: Formularios básicos</h1>
+
+  <section class="box">
+    <h2>Explicación</h2>
+    <ul>
+      <li><code>&lt;form action="url destino" method="GET|POST"&gt;</code> define el formulario.</li>
+      <li><code>&lt;input type="text|email|password"&gt;</code> campos de entrada comunes.</li>
+      <li><code>&lt;button type="submit"&gt;</code> envía el formulario.</li>
+    </ul>
+  </section>
+
+  <section class="box">
+    <h2>Sintaxis usada</h2>
+    <pre>&lt;form action="/url_destino" method="POST"&gt;
+  &lt;label for="nombre"&gt;Nombre&lt;/label&gt;
+  &lt;input id="nombre" name="nombre" type="text"&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt; ->el FOR permite dirigir al input al apretar la etiqueta
+  &lt;input id="email" name="email" type="email"&gt;
+  &lt;label for="pwd"&gt;Contraseña&lt;/label&gt;
+  &lt;input id="pwd" name="pwd" type="password"&gt;
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</pre>
+  </section>
+
+  <article>
+    <h2>Demostración</h2>
+    <form action="/url_de destino" method="POST">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre">
+
+      <label for="email">Correo electrónico:</label>
+      <input type="email" id="email" name="email">
+
+      <label for="pwd">Contraseña:</label>
+      <input type="password" id="pwd" name="pwd">
+
+      <div>
+        <button type="submit">Enviar</button>
+      </div>
+    </form>
+  </article>
+  
+  </main>
+</body>
+</html>
